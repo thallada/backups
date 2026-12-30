@@ -32,6 +32,12 @@ For the integrity check (note it may take a long time to run for large repos), e
 ./restic-integrity-check.sh --password-file /home/user/.restic-repo-password --log-file /home/user/logs/repo-integrity-check.log --healthcheck https://hc-ping.com/slug/restic-integrity-check sftp:storage-server:/backups/repo --verbose
 ```
 
+To check several repos under a single Healthchecks.io check, use `restic-integrity-check-all.sh`. It checks them one after another, pings success only if all of them pass, and otherwise names the ones that didn't in the failure ping. `--password-file` applies to the repos after it. Put the slowest repo last:
+
+```
+./restic-integrity-check-all.sh --healthcheck https://hc-ping.com/your-uuid-here/integrity-checks --password-file /home/user/.restic-a-password sftp:storage-server:/backups/a --password-file /home/user/.restic-b-password sftp:storage-server:/backups/b
+```
+
 It's best to set up a cronjobs for the backup and integrity check:
 
 ```
